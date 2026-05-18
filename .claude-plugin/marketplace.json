@@ -1,0 +1,48 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "paper-video",
+  "description": "Turn a scientific paper into an annotated scrolling video with marker-style highlights and a voiceover — driven by Claude via a single skill.",
+  "owner": {
+    "name": "ROSCODE TECH",
+    "email": "roscoe@roscodetech.com",
+    "url": "https://roscodetech.com"
+  },
+  "metadata": {
+    "description": "A Claude Code plugin that turns PubMed papers and PDFs into narrated highlight videos."
+  },
+  "plugins": [
+    {
+      "name": "paper-video",
+      "source": "./",
+      "description": "Turns a scientific paper (PubMed URL, PMID, PMCID, or PDF) into a 1080p MP4 with title card, smooth pan/zoom across each key passage, marker-style yellow highlights, and optional edge-tts voiceover.",
+      "version": "0.1.0",
+      "author": {
+        "name": "ROSCODE TECH",
+        "email": "roscoe@roscodetech.com",
+        "url": "https://roscodetech.com"
+      },
+      "homepage": "https://github.com/roscodetech/paper-video",
+      "repository": "https://github.com/roscodetech/paper-video",
+      "license": "MIT",
+      "keywords": [
+        "pubmed",
+        "pdf",
+        "video",
+        "research",
+        "science",
+        "summarization",
+        "tts",
+        "ffmpeg"
+      ],
+      "category": "media",
+      "tags": [
+        "pubmed",
+        "pdf",
+        "video",
+        "research",
+        "tts"
+      ],
+      "strict": false
+    }
+  ]
+}

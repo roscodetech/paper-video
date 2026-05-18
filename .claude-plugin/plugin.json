@@ -1,0 +1,25 @@
+{
+  "name": "paper-video",
+  "version": "0.1.0",
+  "description": "Turn a scientific paper (PubMed URL, PMID, PMCID, or PDF) into an annotated scrolling MP4 with marker-style highlights and optional voiceover.",
+  "author": {
+    "name": "ROSCODE TECH",
+    "url": "https://roscodetech.com",
+    "email": "roscoe@roscodetech.com"
+  },
+  "homepage": "https://github.com/roscodetech/paper-video",
+  "repository": "https://github.com/roscodetech/paper-video",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "skill",
+    "pubmed",
+    "pdf",
+    "video",
+    "research",
+    "science",
+    "summarization",
+    "tts",
+    "ffmpeg"
+  ]
+}
