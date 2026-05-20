@@ -19,15 +19,31 @@ Turns a scientific paper into a 1080p MP4 that opens with a title card, then pan
 
 ## Script Location
 
-The Python script `paper_video.py` lives in this skill's own directory (next to this `SKILL.md`). When invoking it, pass its absolute path. Below it is referred to as `<SCRIPT>`.
+This skill bundles `paper_video.py` and `requirements.txt`. Their absolute directory, resolved at skill-load time:
+
+!`echo "${CLAUDE_SKILL_DIR}"`
+
+The path printed directly above is referred to below as `SKILLDIR`. Always invoke the script with its full absolute path — `python "SKILLDIR/paper_video.py" ...` — substituting the real path. Do not rely on the current working directory.
+
+If the line above is blank or shows literal backticks (bash injection disabled), `SKILLDIR` is simply the directory this `SKILL.md` lives in — locate it and use that absolute path.
 
 ## Prerequisites (one-time)
 
+Environment check (resolved at skill-load time):
+
+!`(python -c "import fitz,PIL,requests,edge_tts,truststore" 2>/dev/null || python3 -c "import fitz,PIL,requests,edge_tts,truststore" 2>/dev/null) && echo "python deps: OK" || echo "python deps: MISSING"`
+!`command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1 && echo "ffmpeg: OK" || echo "ffmpeg: MISSING"`
+
+If **python deps: MISSING**, install them:
+
 ```bash
-pip install -r "<skill-dir>/requirements.txt"
+pip install -r "SKILLDIR/requirements.txt"
 ```
 
-`ffmpeg` and `ffprobe` must be on PATH.
+If **ffmpeg: MISSING**, install it (both `ffmpeg` and `ffprobe` must be on PATH):
+- macOS: `brew install ffmpeg`
+- Windows: `winget install ffmpeg`
+- Linux: `apt-get install ffmpeg` (or your distro's equivalent)
 
 ## Workflow
 
@@ -36,7 +52,7 @@ Two CLI steps — `fetch` (download + extract), then `render` (build the video).
 ### Step 1 — Fetch
 
 ```bash
-python <SCRIPT> fetch <input> --out <work_dir>
+python "SKILLDIR/paper_video.py" fetch <input> --out <work_dir>
 ```
 
 `<input>` can be:
@@ -84,7 +100,7 @@ Save it to `<work_dir>/points.json`.
 ### Step 3 — Render
 
 ```bash
-python <SCRIPT> render \
+python "SKILLDIR/paper_video.py" render \
   --work <work_dir> \
   --out <work_dir>/paper_video.mp4 \
   --voice edge
@@ -105,12 +121,12 @@ Tell the user the path. On Windows, `start "" <path>` opens it in the default pl
 
 ```bash
 # 1. Fetch a PMC paper
-python <SCRIPT> fetch PMC10039004 --out ./work_pmc10039004
+python "SKILLDIR/paper_video.py" fetch PMC10039004 --out ./work_pmc10039004
 
 # 2. (you read work_pmc10039004/pages.json and write points.json)
 
 # 3. Render
-python <SCRIPT> render \
+python "SKILLDIR/paper_video.py" render \
   --work ./work_pmc10039004 \
   --out ./work_pmc10039004/summary.mp4 \
   --voice edge
@@ -128,4 +144,4 @@ python <SCRIPT> render \
 - **"No free PDF available for PMID …"** — PMID is not open-access on PMC. Ask the user for a local PDF or a PMCID.
 - **"Could not locate quote: …"** — your `text` doesn't substring-match the PDF. Re-check wording (en-dashes, ligatures, hyphenation). The clip is skipped but the video still completes.
 - **edge-tts blocks/errors** — usually rate-limit or transient network. Re-run, or pass `--voice none`.
-- **SSL cert errors** — fixed automatically via `truststore` on Windows. If your Python lacks truststore, run `pip install truststore`.
+- **SSL cert errors** — fixed automatically via `truststore`. If your Python lacks it, run `pip install truststore`.
